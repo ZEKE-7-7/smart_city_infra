@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Smart City Audit</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav>
+    <a href="/">Home</a>
+    <a href="/assets">Assets</a>
+    <a href="/feedback">Feedback</a>
+    <a href="/heatmap">Heatmap</a>
+    <a href="/about">About</a>
+    <a href="/predict">Predict</a>
+  </nav>
+
+  <div class="content">
+    {% block content %}{% endblock %}
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 Smart City Nagpur | Civic Tech Prototype</p>
+  </footer>
+</body>
+</html>
+<style>
+  html, body {
+    height: 100%;
+    margin: 0;
+  }
+
+  #map {
+    min-height: 500px;
+  }
+</style>

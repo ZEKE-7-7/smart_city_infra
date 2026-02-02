@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Citizen Feedback</h2>
+
+<!-- Simple stats -->
+<div class="stats">
+  <span class="badge-positive">Positive: {{ positive }}</span>
+  <span class="badge-negative">Negative: {{ negative }}</span>
+</div>
+
+<!-- Feedback table -->
+<table>
+  <thead>
+    <tr>
+      <th>Asset ID</th>
+      <th>Feedback</th>
+      <th>Rating</th>
+      <th>Sentiment</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for f in feedback %}
+    <tr>
+      <td>{{ f.asset_id }}</td>
+      <td>{{ f.feedback_text }}</td>
+      <td>{{ f.rating }}</td>
+      <td>
+        {% if f.sentiment == "Positive" %}
+          <span class="badge-positive">Positive</span>
+        {% elif f.sentiment == "Negative" %}
+          <span class="badge-negative">Negative</span>
+        {% else %}
+          No Data
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

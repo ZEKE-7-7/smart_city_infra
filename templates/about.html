@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="content">
+  <h2>About This Project</h2>
+
+  <section class="about-section">
+    <h3>Problem Statement</h3>
+    <p>
+      Cities deploy smart infrastructure (Wi-Fi poles, e-Toilets, digital kiosks) 
+      but their operational quality and citizen satisfaction often remain unmonitored. 
+      This creates a “digital divide” where resources exist on paper but fail in reality.
+    </p>
+  </section>
+
+  <section class="about-section">
+    <h3>Methodology</h3>
+    <p>
+      We combine GIS mapping of assets with NLP-based sentiment analysis of citizen feedback.
+      Each asset is geo-tagged and rated based on feedback sentiment, 
+      enabling a data-driven view of infrastructure health.
+    </p>
+  </section>
+
+  <section class="about-section">
+    <h3>Tools Used</h3>
+    <ul>
+      <li>Python (Flask for backend, Pandas for data handling)</li>
+      <li>TextBlob for sentiment analysis</li>
+      <li>Leaflet.js for GIS maps and heatmaps</li>
+      <li>CSV files for assets and feedback storage</li>
+      <li>HTML, CSS for frontend</li>
+    </ul>
+  </section>
+
+  <section class="about-section">
+    <h3>Real-World Impact</h3>
+    <p>
+      This project provides municipal authorities with actionable insights:
+      maintenance prioritization, citizen satisfaction tracking, 
+      and better allocation of city resources. 
+      It bridges the gap between infrastructure deployment and real usability.
+    </p>
+  </section>
+</div>
+{% endblock %}

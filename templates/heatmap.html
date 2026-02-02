@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Interactive Heatmap (Draw to Analyze)</h2>
+
+<div id="map" style="height: 600px;"></div>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet-draw/dist/leaflet.draw.css">
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet-draw/dist/leaflet.draw.js"></script>
+<script src="https://unpkg.com/leaflet.heat/dist/leaflet-heat.js"></script>
+
+<script>
+const map = L.map("map").setView([21.1458, 79.0882], 12);
+
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png")
+  .addTo(map);
+
+let heatLayer = L.heatLayer([], { radius: 25 }).addTo(map);
+
+// Draw controls
+const drawnItems = new L.FeatureGroup();
+map.addLayer(drawnItems);
+
+const drawControl = new L.Control.Draw({
+  draw: {
+    polygon: true,
+    rectangle: false,
+    circle: false,
+    marker: false,
+    polyline: false
+  },
+  edit: {
+    featureGroup: drawnItems
+  }
+});
+map.addControl(drawControl);
+
+// On polygon draw
+map.on("draw:created", function (e) {
+  drawnItems.clearLayers();
+  drawnItems.addLayer(e.layer);
+
+  const latlngs = e.layer.getLatLngs()[0].map(p => [p.lng, p.lat]);
+
+  fetch("/filter_heatmap", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ polygon: latlngs })
+  })
+  .then(res => res.json())
+  .then(points => {
+    heatLayer.setLatLngs(points);
+  });
+});
+</script>
+
+{% endblock %}
+
+
